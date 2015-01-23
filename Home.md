@@ -1,16 +1,17 @@
 ## Passing variables from controller to view  
 Just use $this->variables array before calling $this->renderView();  
     
-controller.php
+my-controller.php
 
-    $this->variables["var1"] = "test";`   
-    $this->variables["var2"] = "another test";`  
-    $this->variables["intVar"] = 3;   
-    $this->renderView();
-
+    public function my_method() {
+        $this->variables["var1"] = "test";`   
+        $this->variables["var2"] = "another test";`  
+        $this->variables["intVar"] = 3;   
+        $this->renderView();
+    }
 To use variables inside your view file
 
-view.php
+views/my-controller/my-method.php
 
      <p>This is a <?=$var1?></p>  
      <div>This is an <?=$var2?></div>  
@@ -24,8 +25,11 @@ view.php
 ### Javascript Files
 1. Insert a file with the same name of the controller 
 2. Use commom.js file inside controller's folder
-3. Use $this->variables["jsFiles"] to insert specific JS files   
+3. Use $this->variables["jsFiles"] inside controller's method to insert specific JS files   
 
-`     $this->variables["jsFiles"] = array("controllerName/file.js","controllerName/file2.js");`
+        $this->variables["jsFiles"] = array();  
+        array_push($this->variables["jsFiles"],"my-controller/file.js");  
+        array_push($this->variables["jsFiles"],"my-controller/file.js");  
+
 
 ### CSS Files
