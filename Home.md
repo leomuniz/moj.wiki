@@ -1,3 +1,14 @@
+## Opening a view that not matches method's name
+
+* Same controller
+        
+        $this->renderView("viewName");
+
+* From another Controller
+
+        $this->renderView("viewName","controllerName");
+
+
 ## Passing variables from controller to view  
 Just use $this->variables array before calling $this->renderView();  
     
